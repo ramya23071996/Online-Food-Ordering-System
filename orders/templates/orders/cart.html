@@ -1,0 +1,23 @@
+{% extends "orders/base.html" %}
+{% block content %}
+<h2>Your Cart</h2>
+{% if cart_items %}
+<table class="table">
+  <tr><th>Item</th><th>Qty</th><th>Subtotal</th></tr>
+  {% for cart in cart_items %}
+    <tr>
+      <td>{{ cart.item.name }}</td>
+      <td>{{ cart.quantity }}</td>
+      <td>₹{{ cart.subtotal }}</td>
+    </tr>
+  {% endfor %}
+  <tr>
+    <td colspan="2"><b>Total</b></td>
+    <td><b>₹{{ total }}</b></td>
+  </tr>
+</table>
+<a href="{% url 'checkout' %}" class="btn btn-primary">Checkout</a>
+{% else %}
+<div class="alert alert-info">Your cart is empty.</div>
+{% endif %}
+{% endblock %}

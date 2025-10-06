@@ -1,0 +1,21 @@
+{% extends "orders/base.html" %}
+{% block content %}
+<h2>Admin Dashboard - Orders</h2>
+<table class="table">
+  <tr><th>User</th><th>Date</th><th>Total</th><th>Items</th></tr>
+  {% for order in all_orders %}
+    <tr>
+      <td>{{ order.user.username }}</td>
+      <td>{{ order.created_at }}</td>
+      <td>₹{{ order.total }}</td>
+      <td>
+        <ul>
+          {% for item in order.items.all %}
+            <li>{{ item.menu_item.name }} (x{{ item.quantity }})</li>
+          {% endfor %}
+        </ul>
+      </td>
+    </tr>
+  {% endfor %}
+</table>
+{% endblock %}
